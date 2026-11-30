@@ -902,7 +902,10 @@
           
           const dateInput = document.getElementById("requestedDate");
           
-          const today = new Date().toISOString().split("T")[0];
+          // Today in Houston time (toISOString() is UTC, which is already tomorrow after 6 PM)
+          const today = new Intl.DateTimeFormat("en-CA", {
+            timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit"
+          }).format(new Date());
           
           dateInput.min = today;
           
