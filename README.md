@@ -26,12 +26,45 @@ The repository is organized into the following sections to document the project 
 | [In-Class Practice](./In-Class%20Practice) | Contains practice activities and exercises completed during class sessions. |
 | [Milestone Documents](./Milestone%20Documents) | Contains project milestone deliverables, including requirements, user stories, business rules, and team documentation. |
 | [Validation & Test Cases](./Validation%20%26%20Test%20Cases) | Contains the test case documents for form validation, backend testing, AWS deployment, and the final test matrix used to verify the application. |
-| [backend](./backend) | Contains the backend business logic (`backend.js`) that validates each tutoring request and enforces the business rules, along with its test file. |
+| [backend](./backend) | Contains the backend business logic (`backend.js`) that validates each tutoring request and enforces the business rules; the local development server (`server.js`); and the automated tests for the rules (`test-backend.js`) and the HTTP API (`test-server.js`). |
+| [package.json](./package.json) | Shortcuts for running the project locally: `npm start` (local server) and `npm test` (all automated tests). No packages need to be installed. |
 | [index.js](./index.js) | The AWS Lambda handler. It receives requests from API Gateway, runs the validation in `backend/backend.js`, saves valid requests to DynamoDB with a confirmation number (POST), and retrieves saved requests by confirmation number (GET). |
 
 **Live application:** [https://main.dz3mjcsko6gno.amplifyapp.com/](https://main.dz3mjcsko6gno.amplifyapp.com/)
 
 **Architecture:** Frontend (AWS Amplify) → Amazon API Gateway → AWS Lambda → Backend business logic → Amazon DynamoDB → Response to frontend
+
+### Running the project locally
+
+Requires [Node.js](https://nodejs.org) 18 or later. No `npm install` is needed.
+
+```bash
+node backend/server.js        # or: npm start
+```
+
+Open **http://localhost:3000**. The local server serves the frontend and the same API routes as API Gateway (`POST /tutoring-requests`, `GET /tutoring-requests/{requestId}`). It runs the **same Lambda handler** (`index.js`) and the same business rules (`backend/backend.js`) that are deployed to AWS; the only difference is that DynamoDB is replaced by a local file, `backend/local-data.json` (ignored by Git).
+
+| | Local development | Deployed on AWS |
+|---|---|---|
+| Frontend served by | `backend/server.js` | AWS Amplify |
+| HTTP requests received by | Node `http` server (`backend/server.js`) | Amazon API Gateway |
+| Request handling | `index.js` → `backend/backend.js` | `index.js` → `backend/backend.js` (AWS Lambda) |
+| Storage | `backend/local-data.json` | Amazon DynamoDB (`TutoringRequests`) |
+
+`app.js` picks the backend automatically: on `localhost` or `127.0.0.1` it calls the local server; on the Amplify site it calls API Gateway.
+
+### Running the tests
+
+```bash
+npm test                      # runs both suites below
+node backend/test-backend.js  # 21 unit tests of the validation and business rules
+node backend/test-server.js   # 11 HTTP tests: starts the local server and sends real requests
+```
+
+### Deploying to AWS
+
+- **Lambda:** ZIP `index.js` together with `backend/backend.js` (keep the `backend` folder) and upload it to the function (handler `index.handler`, environment variable `TABLE_NAME=TutoringRequests`).
+- **Amplify:** ZIP the contents of `Client Interface Development`, with `CougarTutor.html` renamed to `index.html`, and deploy it without Git.
 
 ## III. Milestone Documents
 

@@ -2,7 +2,8 @@
 
 This is the shared contract for the team. The frontend (`app.js`), the Lambda (`index.js` + `backend/backend.js`), the test matrix and DynamoDB all use these exact field names and messages.
 
-**Base URL:** `https://2f5wr6pvo1.execute-api.us-east-1.amazonaws.com`
+**Base URL (AWS):** `https://2f5wr6pvo1.execute-api.us-east-1.amazonaws.com`
+**Base URL (local development):** `http://localhost:3000` (run `node backend/server.js`; same routes, same responses, data saved to `backend/local-data.json`)
 
 | Method | Route | Purpose |
 |---|---|---|
@@ -180,4 +181,5 @@ This is the shared contract for the team. The frontend (`app.js`), the Lambda (`
   - For 400, 404 and 500, show the response's `message`.
   - If the request fails entirely (no response), show a friendly error.
 - **Testing (Jess):** use the request and response examples above for expected outcomes. Retrieval tests: R1 (found), R2 `CT-20200101-000000` (404), R3 blank (400), R4 `ABC123` (400).
+- **Frontend validation:** `app.js` checks every field and business rule before sending, using the same messages as this contract. The backend still checks everything again, because the browser can be bypassed (for example, a request sent from the DevTools console).
 - **Errors that can't be reproduced safely:** a database outage returns the 500 messages above. This was tested by simulating a database failure; it is not reproduced on the live site.

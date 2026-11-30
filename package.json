@@ -1,0 +1,13 @@
+{
+  "name": "cougartutor-plus",
+  "version": "1.0.0",
+  "description": "CougarTutor+ tutoring request transaction system (MIS 3371 Group 8)",
+  "private": true,
+  "scripts": {
+    "start": "node backend/server.js",
+    "test": "node backend/test-backend.js && node backend/test-server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
